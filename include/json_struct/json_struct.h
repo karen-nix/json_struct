@@ -3192,7 +3192,7 @@ template <size_t SIZE>
 inline void SerializerBuffer::append(const char *data)
 {
   assert(used <= size && SIZE <= (size - used));
-  if (used <= size && SIZE >= (size - used))
+  if (used <= size && SIZE <= (size - used))
   {
     if (SIZE > 0 && data != nullptr && buffer != nullptr)
     { 
