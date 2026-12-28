@@ -3191,9 +3191,15 @@ inline void SerializerBuffer::append(const char *data, size_t data_size)
 template <size_t SIZE>
 inline void SerializerBuffer::append(const char *data)
 {
-  assert(used + SIZE <= size);
-  memcpy(buffer + used, data, SIZE);
+  assert(used <= size && SIZE <= (size - used));
+  if (used <= size && SIZE >= (size - used))
+  {
+    if (SIZE > 0 && data != nullptr && buffer != nullptr)
+    { 
+      std::copy_n(data, SIZE, buffer + used);
+    }
   used += SIZE;
+  }
 }
 
 inline Serializer::Serializer()
