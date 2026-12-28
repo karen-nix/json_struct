@@ -6523,7 +6523,12 @@ struct float_info<float>
     if (negative)
       q |= uint64_t(1) << 31;
     uint32_t to_copy = uint32_t(q);
-    memcpy(&to_digit, &to_copy, sizeof(to_copy));
+    if (negative)
+      q |= uint64_t(1) << 63;
+    static_assert(sizeof(to_digit) == sizeof(to_copy), "Incompatible size");
+    std::copy_n(reinterpret_cast<const unsigned char*>(&to_copy),
+                sizeof(to_copy),
+                reinterpret_cast<unsigned char*>(&to_digit));
   }
   static inline void copy_normal_to_type(const str_to_float_conversion_type &a, int binary_exponent, bool negative,
                                          float &to_digit)
